@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Henry Mina — Network Solutions Architect | Portfolio</title>
+<style>
+  /* ── ANTHROPIC PALETTE ── */
+  :root {
+    --pampas:        #F2EDE4;   /* main page background */
+    --pampas-alt:    #EAE3D8;   /* alternate section tint */
+    --pampas-deep:   #DDD5C8;   /* deeper pampas for borders/dividers */
+    --white:         #FFFFFF;   /* card surfaces */
+    --navy:          #1B2B40;   /* primary dark — headings, heavy text */
+    --navy-mid:      #2D4055;   /* secondary dark */
+    --teal:          #2D7D85;   /* primary accent — labels, links */
+    --teal-light:    #3A9AA4;   /* lighter teal hover */
+    --teal-bg:       rgba(45,125,133,0.08);
+    --teal-border:   rgba(45,125,133,0.25);
+    --olive:         #6B7C52;   /* olive green — secondary accent */
+    --olive-light:   #859A65;
+    --olive-bg:      rgba(107,124,82,0.09);
+    --olive-border:  rgba(107,124,82,0.28);
+    --mustard:       #C4892A;   /* mustard — key values / highlights */
+    --mustard-light: #D4A040;
+    --mustard-bg:    rgba(196,137,42,0.10);
+    --mustard-border:rgba(196,137,42,0.30);
+    --cloudy:        #B8C8D4;   /* cloudy blue-gray — borders, muted elements */
+    --cloudy-light:  #D4E0E8;
+    --text-primary:  #1B2B40;   /* navy on pampas */
+    --text-secondary:#4A5E72;   /* muted on pampas */
+    --text-muted:    #7A8E9E;   /* subtle labels */
+    --border:        #D8D0C4;   /* card borders on pampas */
+    --shadow:        rgba(27,43,64,0.10);
+    --shadow-md:     rgba(27,43,64,0.16);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Segoe UI', 'Inter', Arial, sans-serif;
+    background: var(--pampas);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─────────────────── NAV ─────────────────── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(242, 237, 228, 0.94);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--pampas-deep);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 48px;
+  }
+  .nav-logo {
+    font-size: 1rem; font-weight: 800; color: var(--navy);
+    letter-spacing: 1.5px; text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--teal); }
+  .nav-links { display: flex; gap: 30px; list-style: none; }
+  .nav-links a {
+    color: var(--text-secondary); text-decoration: none;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+
+  /* ─────────────────── HERO ─────────────────── */
+  #hero {
+    background: var(--navy);
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 8% 90px;
+    position: relative; overflow: hidden;
+  }
+  /* Subtle grid texture on dark hero */
+  #hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(184,200,212,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(184,200,212,0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+    pointer-events: none; /* never block clicks */
+  }
+  /* Warm glow from teal */
+  #hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 65% 45%, rgba(45,125,133,0.14) 0%, transparent 60%),
+      radial-gradient(ellipse at 10% 85%, rgba(107,124,82,0.08) 0%, transparent 55%);
+    pointer-events: none; /* never block clicks */
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 680px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 9px;
+    background: rgba(45,125,133,0.15);
+    border: 1px solid rgba(45,125,133,0.35);
+    color: var(--teal-light); padding: 6px 18px; border-radius: 20px;
+    font-size: 0.8rem; letter-spacing: 1px; font-weight: 600;
+    margin-bottom: 28px;
+  }
+  .hero-badge .dot {
+    width: 7px; height: 7px; background: var(--teal-light);
+    border-radius: 50%; animation: pulse 2.2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.35; transform: scale(0.75); }
+  }
+
+  h1.hero-name {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 800; line-height: 1.08;
+    color: #FFFFFF; margin-bottom: 10px;
+    letter-spacing: -0.5px;
+  }
+  .hero-title {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--teal-light); font-weight: 600;
+    margin-bottom: 22px; letter-spacing: 0.2px;
+  }
+  .hero-desc {
+    font-size: 1rem; color: var(--cloudy);
+    max-width: 560px; margin-bottom: 40px; line-height: 1.78;
+  }
+
+  /* Hero stat strip */
+  .hero-stats {
+    display: flex; gap: 0; margin-bottom: 44px; flex-wrap: wrap;
+    border: 1px solid rgba(184,200,212,0.18);
+    border-radius: 12px; overflow: hidden;
+    background: rgba(255,255,255,0.04);
+  }
+  .stat-item {
+    text-align: center; padding: 18px 28px; flex: 1;
+    border-right: 1px solid rgba(184,200,212,0.15);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-size: 1.9rem; font-weight: 800; color: #fff; line-height: 1;
+  }
+  .stat-num span { color: var(--mustard-light); }
+  .stat-label {
+    font-size: 0.7rem; color: var(--text-muted);
+    letter-spacing: 0.6px; margin-top: 4px; text-transform: uppercase;
+  }
+
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    padding: 12px 28px; border-radius: 8px; font-size: 0.88rem;
+    font-weight: 600; text-decoration: none; cursor: pointer;
+    transition: all 0.22s; border: none; display: inline-block;
+    letter-spacing: 0.3px;
+  }
+  .btn-primary {
+    background: var(--teal); color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--teal-light);
+    transform: translateY(-2px); box-shadow: 0 8px 22px rgba(45,125,133,0.35);
+  }
+  .btn-outline {
+    background: transparent;
+    border: 1.5px solid rgba(184,200,212,0.35);
+    color: var(--cloudy);
+  }
+  .btn-outline:hover {
+    border-color: var(--teal-light); color: var(--teal-light);
+  }
+
+  /* Hero right — credential badges */
+  .hero-right {
+    position: absolute; right: 7%; top: 50%;
+    transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 14px;
+    z-index: 2;
+    /* stay below fixed nav (z-index 1000) */
+    max-height: calc(100vh - 140px);
+    overflow: hidden;
+  }
+  .cred-badge {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(184,200,212,0.18);
+    border-radius: 12px; padding: 15px 20px;
+    display: flex; align-items: center; gap: 13px;
+    min-width: 272px;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  }
+  .cred-badge:hover {
+    transform: translateX(-4px);
+    border-color: rgba(45,125,133,0.4);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+  }
+  .cred-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.15rem; font-weight: 800; flex-shrink: 0;
+  }
+  .cred-icon.ccie    { background: var(--mustard-bg); color: var(--mustard-light); border: 1px solid var(--mustard-border); }
+  .cred-icon.aws     { background: rgba(255,153,0,0.13); color: #f59f00; border: 1px solid rgba(255,153,0,0.28); }
+  .cred-icon.devnet  { background: var(--teal-bg); color: var(--teal-light); border: 1px solid var(--teal-border); }
+  .cred-icon.edu     { background: var(--olive-bg); color: var(--olive-light); border: 1px solid var(--olive-border); }
+  .cred-text small   { display: block; font-size: 0.71rem; color: var(--text-muted); margin-top: 2px; }
+  .cred-text strong  { font-size: 0.86rem; color: #e8eef4; }
+
+  /* ─────────────────── SECTIONS ─────────────────── */
+  section { padding: 92px 8%; }
+  section:nth-child(even) { background: var(--pampas-alt); }
+
+  .section-label {
+    font-size: 0.73rem; letter-spacing: 2.5px; color: var(--teal);
+    text-transform: uppercase; font-weight: 700; margin-bottom: 10px;
+  }
+  .section-title {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 800; color: var(--navy); margin-bottom: 12px;
+  }
+  .section-desc {
+    color: var(--text-secondary); max-width: 560px; margin-bottom: 52px;
+    font-size: 0.95rem; line-height: 1.7;
+  }
+
+  /* ─────────────────── ABOUT ─────────────────── */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: start;
+  }
+  .about-text { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.82; }
+  .about-text p { margin-bottom: 18px; }
+  .about-text strong { color: var(--navy); }
+
+  .about-highlight {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px; padding: 26px;
+    border-left: 3px solid var(--teal);
+    box-shadow: 0 2px 12px var(--shadow);
+  }
+  .about-highlight h4 {
+    font-size: 0.72rem; color: var(--teal); margin-bottom: 14px;
+    letter-spacing: 2px; text-transform: uppercase; font-weight: 700;
+  }
+  .about-highlight ul { list-style: none; }
+  .about-highlight li {
+    font-size: 0.87rem; color: var(--text-secondary); padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-start; gap: 10px; line-height: 1.5;
+  }
+  .about-highlight li:last-child { border-bottom: none; }
+  .about-highlight li::before {
+    content: '◆'; color: var(--olive); font-size: 0.45rem;
+    margin-top: 6px; flex-shrink: 0;
+  }
+
+  /* ─────────────────── PROJECTS ─────────────────── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 22px;
+  }
+  .project-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px;
+    cursor: pointer;
+    transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s;
+    position: relative; overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--olive));
+    opacity: 0; transition: opacity 0.22s;
+  }
+  .project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 40px var(--shadow-md);
+    border-color: var(--teal-border);
+  }
+  .project-card:hover::before { opacity: 1; }
+
+  .project-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .project-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0;
+  }
+  .project-context {
+    font-size: 0.71rem; color: var(--text-muted);
+    letter-spacing: 0.4px; text-align: right; line-height: 1.5;
+  }
+  .project-context strong {
+    display: block; color: var(--teal); font-size: 0.78rem;
+  }
+  .project-title {
+    font-size: 1.04rem; font-weight: 700; color: var(--navy);
+    margin-bottom: 8px; line-height: 1.3;
+  }
+  .project-desc {
+    font-size: 0.86rem; color: var(--text-secondary);
+    line-height: 1.68; margin-bottom: 18px;
+  }
+  .project-outcomes {
+    display: none; font-size: 0.83rem;
+    color: var(--text-secondary); margin-bottom: 18px;
+  }
+  .project-card.expanded .project-outcomes { display: block; }
+  .project-outcomes li {
+    list-style: none; padding-left: 18px; position: relative; margin-bottom: 7px;
+  }
+  .project-outcomes li::before {
+    content: '→'; position: absolute; left: 0; color: var(--teal);
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .project-tag {
+    font-size: 0.71rem; padding: 3px 10px; border-radius: 12px;
+    background: var(--teal-bg);
+    border: 1px solid var(--teal-border);
+    color: var(--teal); font-weight: 500;
+  }
+  .project-impact {
+    display: flex; gap: 0;
+    border-top: 1px solid var(--border); padding-top: 14px; margin-top: 6px;
+  }
+  .impact-item { text-align: center; flex: 1; }
+  .impact-val {
+    font-size: 1.05rem; font-weight: 800; color: var(--mustard);
+  }
+  .impact-lbl { font-size: 0.67rem; color: var(--text-muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.4px; }
+  .expand-btn {
+    background: none; border: none; color: var(--teal);
+    font-size: 0.78rem; cursor: pointer; padding: 0;
+    display: flex; align-items: center; gap: 5px;
+    margin-top: 12px; font-weight: 600;
+  }
+  .expand-btn svg { transition: transform 0.22s; }
+  .project-card.expanded .expand-btn svg { transform: rotate(180deg); }
+
+  /* ─────────────────── TIMELINE ─────────────────── */
+  .timeline { position: relative; max-width: 880px; margin: 0 auto; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 50%; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--teal), var(--olive), var(--pampas-deep));
+    transform: translateX(-50%);
+  }
+  .tl-item {
+    display: flex; align-items: flex-start;
+    margin-bottom: 48px; position: relative;
+  }
+  .tl-item:nth-child(odd) { flex-direction: row-reverse; }
+  .tl-content {
+    width: calc(50% - 40px);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px; padding: 22px 24px;
+    box-shadow: 0 2px 10px var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .tl-content:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 26px var(--shadow-md);
+  }
+  .tl-item:nth-child(odd)  .tl-content { margin-right: 40px; }
+  .tl-item:nth-child(even) .tl-content { margin-left:  40px; }
+  .tl-dot {
+    position: absolute; left: 50%; top: 22px;
+    transform: translateX(-50%);
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--teal);
+    border: 3px solid var(--pampas);
+    box-shadow: 0 0 0 3px var(--teal-border);
+    z-index: 1;
+  }
+  .tl-company {
+    font-size: 0.75rem; color: var(--teal); font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px;
+  }
+  .tl-role {
+    font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 3px;
+  }
+  .tl-period {
+    font-size: 0.74rem; color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .tl-highlights { font-size: 0.83rem; color: var(--text-secondary); line-height: 1.6; }
+  .tl-highlights li {
+    list-style: none; position: relative; padding-left: 14px; margin-bottom: 5px;
+  }
+  .tl-highlights li::before {
+    content: '·'; position: absolute; left: 0; color: var(--olive);
+    font-size: 1.3rem; line-height: 1.1;
+  }
+  .tl-badge {
+    display: inline-block; padding: 3px 11px; border-radius: 10px;
+    font-size: 0.7rem; font-weight: 700; margin-top: 12px;
+    background: var(--mustard-bg); color: var(--mustard);
+    border: 1px solid var(--mustard-border);
+  }
+
+  /* ─────────────────── SKILLS ─────────────────── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .skill-category {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px; padding: 24px;
+    box-shadow: 0 2px 8px var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .skill-category:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px var(--shadow-md);
+  }
+  .skill-cat-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .skill-cat-icon {
+    width: 36px; height: 36px; border-radius: 9px;
+    display: flex; align-items: center; justify-content: center; font-size: 1rem;
+  }
+  .skill-cat-title { font-size: 0.9rem; font-weight: 700; color: var(--navy); }
+  .skill-tag {
+    display: inline-block; padding: 4px 12px; border-radius: 20px;
+    font-size: 0.74rem; font-weight: 500; margin: 3px 3px 0 0; border: 1px solid;
+  }
+
+  /* ─────────────────── CERTS ─────────────────── */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+    gap: 16px;
+  }
+  .cert-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px;
+    display: flex; align-items: center; gap: 16px;
+    box-shadow: 0 2px 8px var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  }
+  .cert-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 22px var(--shadow-md);
+    border-color: var(--teal-border);
+  }
+  .cert-card-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .cert-card-title {
+    font-size: 0.88rem; font-weight: 700; color: var(--navy); line-height: 1.3;
+  }
+  .cert-card-year { font-size: 0.72rem; color: var(--text-muted); margin-top: 3px; }
+  .cert-card.featured { border-color: var(--mustard-border); }
+
+  /* ─────────────────── CONTACT ─────────────────── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px; max-width: 720px;
+  }
+  .contact-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px 24px;
+    display: flex; align-items: center; gap: 14px;
+    text-decoration: none; color: var(--text-primary);
+    box-shadow: 0 2px 8px var(--shadow);
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .contact-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--teal-border);
+    box-shadow: 0 7px 22px var(--shadow-md);
+  }
+  .contact-icon {
+    width: 40px; height: 40px; border-radius: 9px;
+    background: var(--teal-bg);
+    border: 1px solid var(--teal-border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-label { font-size: 0.71rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .contact-value { font-size: 0.85rem; font-weight: 600; color: var(--navy); margin-top: 2px; }
+
+  /* ─────────────────── FOOTER ─────────────────── */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid rgba(184,200,212,0.1);
+    padding: 32px 8%; text-align: center;
+    color: var(--text-muted); font-size: 0.82rem;
+  }
+  footer a { color: var(--teal-light); text-decoration: none; }
+  footer a:hover { color: #fff; }
+
+  /* ─────────────────── SCROLL ANIMATIONS ─────────────────── */
+  .fade-in {
+    opacity: 0; transform: translateY(22px);
+    transition: opacity 0.58s ease, transform 0.58s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─────────────────── RESPONSIVE ─────────────────── */
+  @media (max-width: 1120px) {
+    .hero-right { display: none; }
+    .about-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .nav-links { gap: 16px; }
+    section { padding: 70px 6%; }
+    .hero-stats { flex-wrap: wrap; }
+    .stat-item { border-right: none; border-bottom: 1px solid rgba(184,200,212,0.15); flex: 1 1 45%; }
+    .timeline::before { left: 20px; }
+    .tl-item, .tl-item:nth-child(odd) { flex-direction: column; }
+    .tl-content,
+    .tl-item:nth-child(odd) .tl-content,
+    .tl-item:nth-child(even) .tl-content {
+      width: 100%; margin: 0; margin-left: 42px;
+    }
+    .tl-dot { left: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">HM <span>//</span> Portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certs">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO (dark navy for max impact) ── -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="dot"></div>
+      Open to new opportunities
+    </div>
+    <h1 class="hero-name">Henry Manuel<br>Mina Montes</h1>
+    <div class="hero-title">Network Solutions Architect &nbsp;·&nbsp; Dual-CCIE #64598</div>
+    <p class="hero-desc">
+      12+ years designing IP/MPLS, Segment Routing, EVPN, and SD-WAN architectures
+      for Tier-1 Service Providers and global enterprises. Currently at Cisco, integrating
+      AI-augmented workflows into pre-sales and network design.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">12<span>+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">7<span>+</span></div>
+        <div class="stat-label">Years at Cisco</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">80<span>%</span></div>
+        <div class="stat-label">PoC → Sales Rate</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">50<span>+</span></div>
+        <div class="stat-label">RFI/RFPs Delivered</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">20<span>+</span></div>
+        <div class="stat-label">Large-Scale Projects</div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View My Projects</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+
+  <!-- Credential Badges -->
+  <div class="hero-right">
+    <div class="cred-badge">
+      <div class="cred-icon ccie">★★</div>
+      <div class="cred-text">
+        <strong>CCIE #64598 — Dual</strong>
+        <small>Service Provider &amp; Enterprise Infrastructure</small>
+      </div>
+    </div>
+    <div class="cred-badge">
+      <div class="cred-icon aws">☁</div>
+      <div class="cred-text">
+        <strong>AWS Cloud Practitioner</strong>
+        <small>Amazon Web Services · 2023</small>
+      </div>
+    </div>
+    <div class="cred-badge">
+      <div class="cred-icon devnet">&lt;/&gt;</div>
+      <div class="cred-text">
+        <strong>Cisco DevNet Associate</strong>
+        <small>Network Automation &amp; Programmability</small>
+      </div>
+    </div>
+    <div class="cred-badge">
+      <div class="cred-icon edu">🎓</div>
+      <div class="cred-text">
+        <strong>Master in Cybersecurity</strong>
+        <small>OBS Business School, Barcelona</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="section-label fade-in">About Me</div>
+  <div class="section-title fade-in">Who I Am &amp; What I Bring</div>
+  <div class="about-grid fade-in">
+    <div class="about-text">
+      <p>
+        I'm a <strong>Dual-CCIE Network Solutions Architect</strong> with over 12 years of hands-on experience
+        designing, optimizing, and leading the delivery of large-scale network architectures for
+        Tier-1 service providers and enterprise customers across Latin America.
+      </p>
+      <p>
+        My career at <strong>Cisco Systems</strong> (7+ years) has evolved from field engineering in Honduras
+        to leading technical optimization for a <strong>major Tier-1 mobile carrier</strong>, and now
+        driving pre-sales architecture as a Solutions Architect — authoring HLD/LLD designs, leading
+        PoC validations, and managing the full technical lifecycle of 20+ complex networking projects.
+      </p>
+      <p>
+        Beyond networking, I actively <strong>integrate AI and LLM engineering</strong> into my workflows —
+        deploying custom Claude-based agents that accelerate LoE assessments, RFP documentation,
+        and design drafting. I bring a builder's mindset to every challenge.
+      </p>
+      <p>
+        Recognized as one of <strong>Cisco's Top 10 Latin America employees</strong> and among
+        <strong>Huawei's Top 3 collaborators in Central America</strong>.
+      </p>
+    </div>
+    <div>
+      <div class="about-highlight">
+        <h4>What I Bring to a New Role</h4>
+        <ul>
+          <li>End-to-end pre-sales engineering: RFI/RFPs, LoE, HLD/LLD</li>
+          <li>Proven PoC-to-sale delivery at 80% conversion rate</li>
+          <li>Deep IP/MPLS, Segment Routing &amp; SD-WAN architecture expertise</li>
+          <li>Hybrid Data Center → AWS Cloud design &amp; Direct Connect</li>
+          <li>AI-augmented engineering workflows (custom Claude agents)</li>
+          <li>Network observability with Grafana &amp; ThousandEyes</li>
+          <li>Stakeholder management &amp; cross-functional team leadership</li>
+          <li>Python automation, Cisco NSO, Ansible, REST APIs</li>
+          <li>Bilingual: English (C1) &amp; Spanish (Native)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section id="projects">
+  <div class="section-label fade-in">Featured Projects</div>
+  <div class="section-title fade-in">Key Initiatives &amp; Technical Achievements</div>
+  <p class="section-desc fade-in">Click any card to expand details and measurable outcomes.</p>
+
+  <div class="projects-grid">
+
+    <!-- P1 – AI Pre-Sales -->
+    <div class="project-card fade-in" onclick="toggleProject(this)">
+      <div class="project-header">
+        <div class="project-icon" style="background:var(--olive-bg);border:1px solid var(--olive-border);">🤖</div>
+        <div class="project-context">
+          <strong>Cisco Systems</strong>
+          2024 – Present
+        </div>
+      </div>
+      <div class="project-title">AI-Augmented Pre-Sales Engineering Platform</div>
+      <div class="project-desc">
+        Designed and deployed custom AI agents (Anthropic Claude-based) integrated into the pre-sales
+        workflow to automate LoE assessments, HLD/LLD documentation drafting, and technical
+        document analysis — significantly cutting turnaround time on RFI/RFP responses.
+      </div>
+      <ul class="project-outcomes">
+        <li>Designed and deployed custom Claude-based AI agents to analyze incoming project briefs and generate structured outputs</li>
+        <li>Automated Level of Effort (LoE) assessment generation, cutting manual estimation time significantly</li>
+        <li>Deployed self-hosted LLM infrastructure (LM Studio) for secure, offline processing of sensitive customer documents</li>
+        <li>Developed multi-model prompt pipelines integrating multiple LLMs for parallel document analysis and synthesis</li>
+        <li>Reduced HLD/LLD drafting time through AI-assisted structured output generation and template automation</li>
+      </ul>
+      <div class="project-tags">
+        <span class="project-tag">Anthropic Claude</span>
+        <span class="project-tag">LLM Engineering</span>
+        <span class="project-tag">Pre-Sales Automation</span>
+        <span class="project-tag">Multi-Model Pipelines</span>
+        <span class="project-tag">Python</span>
+      </div>
+      <div class="project-impact">
+        <div class="impact-item"><div class="impact-val">100+</div><div class="impact-lbl">LoE Assessments</div></div>
+        <div class="impact-item"><div class="impact-val">50+</div><div class="impact-lbl">RFIs Processed</div></div>
+        <div class="impact-item"><div class="impact-val">↑</div><div class="impact-lbl">Team Velocity</div></div>
+      </div>
+      <button class="expand-btn">Show details <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M6 8L1 3h10L6 8z"/></svg></button>
+    </div>
+
+    <!-- P2 – Grafana -->
+    <div class="project-card fade-in" onclick="toggleProject(this)">
+      <div class="project-header">
+        <div class="project-icon" style="background:var(--teal-bg);border:1px solid var(--teal-border);">📊</div>
+        <div class="project-context">
+          <strong>Cisco → Tier-1 Mobile ISP</strong>
+          2020 – 2024
+        </div>
+      </div>
+      <div class="project-title">Grafana Observability Platform for Nationwide ISP Monitoring</div>
+      <div class="project-desc">
+        Built a continuous network observability stack using Grafana, ingesting telemetry from
+        IOS-XR devices (NCS5500, ASR9K) to surface KPIs, enable proactive incident detection,
+        and support capacity planning for a major carrier's nationwide IP network.
+      </div>
+      <ul class="project-outcomes">
+        <li>Designed telemetry collection pipeline from IOS-XR fleet to Grafana dashboards</li>
+        <li>Created real-time KPI visibility across Core, Edge, and NGDC environments</li>
+        <li>Enabled proactive incident detection, measurably reducing MTTR for network issues</li>
+        <li>Supported capacity planning decisions with data-driven performance analytics</li>
+      </ul>
+      <div class="project-tags">
+        <span class="project-tag">Grafana</span>
+        <span class="project-tag">IOS-XR Telemetry</span>
+        <span class="project-tag">NCS5500</span>
+        <span class="project-tag">ASR9K</span>
+        <span class="project-tag">ISP Monitoring</span>
+      </div>
+      <div class="project-impact">
+        <div class="impact-item"><div class="impact-val">Tier-1</div><div class="impact-lbl">Carrier Customer</div></div>
+        <div class="impact-item"><div class="impact-val">24/7</div><div class="impact-lbl">Continuous Monitoring</div></div>
+        <div class="impact-item"><div class="impact-val">↓</div><div class="impact-lbl">MTTR</div></div>
+      </div>
+      <button class="expand-btn">Show details <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M6 8L1 3h10L6 8z"/></svg></button>
+    </div>
+
+    <!-- P3 – PoC Portfolio -->
+    <div class="project-card fade-in" onclick="toggleProject(this)">
+      <div class="project-header">
+        <div class="project-icon" style="background:var(--mustard-bg);border:1px solid var(--mustard-border);">🏆</div>
+        <div class="project-context">
+          <strong>Cisco Systems</strong>
+          2024 – Present
+        </div>
+      </div>
+      <div class="project-title">High-Impact PoC Portfolio — 80% Sales Conversion</div>
+      <div class="project-desc">
+        Led 5 critical Proof-of-Concept validations for Service Provider and Data Center solutions,
+        converting 4 of 5 into closed sales through rigorous technical validation, stakeholder
+        engagement, and clear business value demonstration.
+      </div>
+      <ul class="project-outcomes">
+        <li><strong>Nexus Dashboard PoC:</strong> Validated multi-site Data Center orchestration and fabric assurance</li>
+        <li><strong>5G Timing over MPLS PoC:</strong> Demonstrated precision timing transport over existing MPLS infrastructure</li>
+        <li><strong>Cisco WAE PoC:</strong> Showcased traffic engineering automation and path optimization capabilities</li>
+        <li>Produced detailed PoC reports, architecture diagrams, and executive presentations</li>
+        <li>Coordinated with product teams and customer stakeholders throughout validation lifecycle</li>
+      </ul>
+      <div class="project-tags">
+        <span class="project-tag">Nexus Dashboard</span>
+        <span class="project-tag">5G Timing / MPLS</span>
+        <span class="project-tag">Cisco WAE</span>
+        <span class="project-tag">PoC Validation</span>
+        <span class="project-tag">Pre-Sales</span>
+      </div>
+      <div class="project-impact">
+        <div class="impact-item"><div class="impact-val">5</div><div class="impact-lbl">PoCs Led</div></div>
+        <div class="impact-item"><div class="impact-val">80%</div><div class="impact-lbl">Conversion Rate</div></div>
+        <div class="impact-item"><div class="impact-val">4</div><div class="impact-lbl">Deals Closed</div></div>
+      </div>
+      <button class="expand-btn">Show details <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M6 8L1 3h10L6 8z"/></svg></button>
+    </div>
+
+    <!-- P4 – 5G Core -->
+    <div class="project-card fade-in" onclick="toggleProject(this)">
+      <div class="project-header">
+        <div class="project-icon" style="background:var(--olive-bg);border:1px solid var(--olive-border);">📡</div>
+        <div class="project-context">
+          <strong>Cisco → Leading Mobile Carrier</strong>
+          2022 – 2023
+        </div>
+      </div>
+      <div class="project-title">5G Core Network Readiness for Major Mobile Carrier</div>
+      <div class="project-desc">
+        Led core network preparation and architectural design to enable a major Tier-1 mobile
+        carrier's 5G rollout in a metropolitan market — ensuring 5G launch readiness across
+        critical core infrastructure components and IOS-XR platform integration.
+      </div>
+      <ul class="project-outcomes">
+        <li>Designed and implemented core network changes required for 5G commercial launch</li>
+        <li>Coordinated multi-team technical planning across core, edge, and access layers</li>
+        <li>Validated 5G transport timing requirements over existing IOS-XR infrastructure</li>
+        <li>Produced comprehensive HLD documentation for 5G core integration milestones</li>
+      </ul>
+      <div class="project-tags">
+        <span class="project-tag">5G Core</span>
+        <span class="project-tag">IOS-XR</span>
+        <span class="project-tag">NCS5500</span>
+        <span class="project-tag">ASR9K</span>
+        <span class="project-tag">Network Design</span>
+      </div>
+      <div class="project-impact">
+        <div class="impact-item"><div class="impact-val">5G</div><div class="impact-lbl">Launch Enabled</div></div>
+        <div class="impact-item"><div class="impact-val">Metro</div><div class="impact-lbl">Market Scale</div></div>
+        <div class="impact-item"><div class="impact-val">Tier-1</div><div class="impact-lbl">SP Customer</div></div>
+      </div>
+      <button class="expand-btn">Show details <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M6 8L1 3h10L6 8z"/></svg></button>
+    </div>
+
+    <!-- P5 – vRR SPOF -->
+    <div class="project-card fade-in" onclick="toggleProject(this)">
+      <div class="project-header">
+        <div class="project-icon" style="background:rgba(196,137,42,0.08);border:1px solid var(--mustard-border);">🛡️</div>
+        <div class="project-context">
+          <strong>Cisco → National ISP</strong>
+          2020 – 2021
+        </div>
+      </div>
+      <div class="project-title">Backup vRR — Eliminating BGP Single Point of Failure</div>
+      <div class="project-desc">
+        Designed and deployed a Backup virtual Route Reflector (vRR) solution for a major
+        national ISP's BGP control plane, eliminating a critical single-point-of-failure in the
+        existing dual-vRR architecture and safeguarding nationwide routing stability.
+      </div>
+      <ul class="project-outcomes">
+        <li>Identified architectural SPOF in existing dual-vRR BGP design</li>
+        <li>Designed backup vRR placement and failover logic on IOS XRv platform</li>
+        <li>Validated BGP session recovery and convergence times post-deployment</li>
+        <li>Delivered HLD/LLD and full change management documentation</li>
+        <li>Eliminated outage risk for thousands of BGP-dependent access devices</li>
+      </ul>
+      <div class="project-tags">
+        <span class="project-tag">BGP / Route Reflector</span>
+        <span class="project-tag">IOS XRv</span>
+        <span class="project-tag">High Availability</span>
+        <span class="project-tag">MP-BGP</span>
+        <span class="project-tag">MPLS Core</span>
+      </div>
+      <div class="project-impact">
+        <div class="impact-item"><div class="impact-val">SPOF</div><div class="impact-lbl">Eliminated</div></div>
+        <div class="impact-item"><div class="impact-val">2K+</div><div class="impact-lbl">Devices Protected</div></div>
+        <div class="impact-item"><div class="impact-val">99.9%</div><div class="impact-lbl">BGP Uptime</div></div>
+      </div>
+      <button class="expand-btn">Show details <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M6 8L1 3h10L6 8z"/></svg></button>
+    </div>
+
+    <!-- P6 – IPRAN -->
+    <div class="project-card fade-in" onclick="toggleProject(this)">
+      <div class="project-header">
+        <div class="project-icon" style="background:var(--teal-bg);border:1px solid var(--teal-border);">🔧</div>
+        <div class="project-context">
+          <strong>Cisco — NCE Role</strong>
+          2018 – 2020
+        </div>
+      </div>
+      <div class="project-title">IPRAN Network Modernization — Multi-Country LTE Readiness</div>
+      <div class="project-desc">
+        Led IPRAN modernization for regional mobile operators across two Central American
+        markets: replaced legacy L2/L3 switches with ASR920 routers to support LTE growth,
+        integrated next-gen Firepower NGFWs, and optimized physical topologies for carrier performance.
+      </div>
+      <ul class="project-outcomes">
+        <li>Upgraded L2 access network for LTE readiness with ASR920 router fleet deployments</li>
+        <li>Expanded bandwidth capacity and improved physical topology efficiency across sites</li>
+        <li>Integrated 8x Firepower 2110 NGFWs across 4 sites, migrating from legacy ASA firewalls</li>
+        <li>Delivered complete migration documentation and change management plans</li>
+        <li>Provided post-deployment network performance and security support</li>
+      </ul>
+      <div class="project-tags">
+        <span class="project-tag">IPRAN</span>
+        <span class="project-tag">ASR920</span>
+        <span class="project-tag">Firepower NGFW</span>
+        <span class="project-tag">LTE Access</span>
+        <span class="project-tag">Network Migration</span>
+      </div>
+      <div class="project-impact">
+        <div class="impact-item"><div class="impact-val">2</div><div class="impact-lbl">Countries</div></div>
+        <div class="impact-item"><div class="impact-val">8×</div><div class="impact-lbl">NGFWs Deployed</div></div>
+        <div class="impact-item"><div class="impact-val">LTE</div><div class="impact-lbl">Ready</div></div>
+      </div>
+      <button class="expand-btn">Show details <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M6 8L1 3h10L6 8z"/></svg></button>
+    </div>
+
+    <!-- P7 – 2G MPLS Migration -->
+    <div class="project-card fade-in" onclick="toggleProject(this)">
+      <div class="project-header">
+        <div class="project-icon" style="background:var(--olive-bg);border:1px solid var(--olive-border);">🌐</div>
+        <div class="project-context">
+          <strong>Huawei Technologies</strong>
+          2015 – 2018
+        </div>
+      </div>
+      <div class="project-title">2G → IP/MPLS Migration &amp; Core Network Modernization</div>
+      <div class="project-desc">
+        Led Huawei's Datacom team in Central America delivering the strategic migration of legacy
+        2G cellular backhaul infrastructure to IP/MPLS — recognized as a Top 3 regional contributor
+        for this initiative impacting multiple national mobile operators.
+      </div>
+      <ul class="project-outcomes">
+        <li>Designed and executed 2G → IP/MPLS migration strategy for mobile cellular backhaul</li>
+        <li>Deployed PWE3 for 2G traffic transport over IPRAN infrastructure</li>
+        <li>Implemented MPLS-TE for traffic segmentation and mobile transit optimization</li>
+        <li>Delivered VPLS for video distribution and enterprise LAN-to-LAN connectivity</li>
+        <li>Led core router backplane/software upgrades and HA firewall migration for mobile traffic</li>
+        <li>Integrated RNC/BSC nodes into MPLS network; deployed CDN multi-layer switch</li>
+      </ul>
+      <div class="project-tags">
+        <span class="project-tag">IP/MPLS</span>
+        <span class="project-tag">PWE3</span>
+        <span class="project-tag">MPLS-TE</span>
+        <span class="project-tag">VPLS</span>
+        <span class="project-tag">2G Migration</span>
+        <span class="project-tag">RNC/BSC</span>
+      </div>
+      <div class="project-impact">
+        <div class="impact-item"><div class="impact-val">Top 3</div><div class="impact-lbl">Regional Award</div></div>
+        <div class="impact-item"><div class="impact-val">C.Am</div><div class="impact-lbl">Regional Scope</div></div>
+        <div class="impact-item"><div class="impact-val">2G→IP</div><div class="impact-lbl">Fully Migrated</div></div>
+      </div>
+      <button class="expand-btn">Show details <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M6 8L1 3h10L6 8z"/></svg></button>
+    </div>
+
+    <!-- P8 – Hybrid Cloud -->
+    <div class="project-card fade-in" onclick="toggleProject(this)">
+      <div class="project-header">
+        <div class="project-icon" style="background:var(--mustard-bg);border:1px solid var(--mustard-border);">☁️</div>
+        <div class="project-context">
+          <strong>Cisco Systems</strong>
+          2024 – Present
+        </div>
+      </div>
+      <div class="project-title">Hybrid Data Center → AWS Cloud Architecture Designs</div>
+      <div class="project-desc">
+        Authored comprehensive HLD and LLD documentation for hybrid Data Center-to-AWS cloud
+        connectivity using AWS Direct Connect — designing solutions that bridge on-premise
+        enterprise infrastructure with AWS cloud workloads for enterprise and SP customers.
+      </div>
+      <ul class="project-outcomes">
+        <li>Designed hybrid connectivity between enterprise Data Centers and AWS VPCs via Direct Connect</li>
+        <li>Authored HLD/LLD for Cisco Catalyst SD-WAN (vManage/vEdge) + AWS integration</li>
+        <li>Defined routing policies and failover strategies for hybrid cloud environments</li>
+        <li>Delivered architecture documentation used in competitive RFP responses</li>
+      </ul>
+      <div class="project-tags">
+        <span class="project-tag">AWS Direct Connect</span>
+        <span class="project-tag">Cisco SD-WAN</span>
+        <span class="project-tag">Hybrid Cloud</span>
+        <span class="project-tag">HLD/LLD</span>
+        <span class="project-tag">AWS VPC</span>
+      </div>
+      <div class="project-impact">
+        <div class="impact-item"><div class="impact-val">AWS</div><div class="impact-lbl">Integrated</div></div>
+        <div class="impact-item"><div class="impact-val">DC→Cloud</div><div class="impact-lbl">Hybrid Design</div></div>
+        <div class="impact-item"><div class="impact-val">SD-WAN</div><div class="impact-lbl">Overlay</div></div>
+      </div>
+      <button class="expand-btn">Show details <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M6 8L1 3h10L6 8z"/></svg></button>
+    </div>
+
+    <!-- P9 – DC L2 Extension -->
+    <div class="project-card fade-in" onclick="toggleProject(this)">
+      <div class="project-header">
+        <div class="project-icon" style="background:var(--teal-bg);border:1px solid var(--teal-border);">🏗️</div>
+        <div class="project-context">
+          <strong>Cisco Systems</strong>
+          2020 – 2024
+        </div>
+      </div>
+      <div class="project-title">Data Center L2 Fabric Extension — 8-Site Nexus EVPN Architecture</div>
+      <div class="project-desc">
+        Architected and delivered a multi-site Layer 2 extension across 8 Data Centers using
+        Cisco Nexus infrastructure, enabling strategic service capacity growth through the
+        onboarding of SP Gateways and Media Gateways into a highly resilient, standards-based
+        EVPN fabric — transforming a constrained legacy environment into a scalable,
+        future-proof platform.
+      </div>
+      <ul class="project-outcomes">
+        <li>Designed the end-to-end L2 extension architecture across 8 Data Center sites, leveraging Cisco Nexus switches to expand available port density and support new service attachment points</li>
+        <li>Onboarded critical new services — including SP Gateways and Media Gateways — into the expanded fabric, enabling new revenue-generating capabilities for the organization</li>
+        <li>Implemented vPC (Virtual Port Channel) for active-active dual-homed redundancy, eliminating spanning tree dependencies and ensuring loop-free, high-availability L2 forwarding</li>
+        <li>Deployed EVPN and Multi-homed EVPN as the control plane overlay, delivering scalable MAC/IP distribution and seamless L2 extension across all 8 sites with minimal operational complexity</li>
+        <li>Leveraged MP-BGP as the EVPN signaling protocol, enabling standardized, vendor-interoperable route distribution across the multi-site Data Center fabric</li>
+        <li>Built and validated multiple Proof-of-Concept labs replicating the target architecture prior to production rollout — de-risking deployment and accelerating customer approval</li>
+        <li>Delivered architecture presentations to key customer stakeholders, translating complex technical designs into clear business value narratives</li>
+        <li>Produced comprehensive HLD and LLD documentation covering all 8 Data Center sites, topology diagrams, protocol configurations, and migration runbooks</li>
+      </ul>
+      <div class="project-tags">
+        <span class="project-tag">Cisco Nexus</span>
+        <span class="project-tag">EVPN</span>
+        <span class="project-tag">Multi-home EVPN</span>
+        <span class="project-tag">vPC</span>
+        <span class="project-tag">MP-BGP</span>
+        <span class="project-tag">Data Center Fabric</span>
+        <span class="project-tag">HLD / LLD</span>
+        <span class="project-tag">PoC Validation</span>
+      </div>
+      <div class="project-impact">
+        <div class="impact-item"><div class="impact-val">8</div><div class="impact-lbl">Data Centers</div></div>
+        <div class="impact-item"><div class="impact-val">EVPN</div><div class="impact-lbl">Fabric Deployed</div></div>
+        <div class="impact-item"><div class="impact-val">Multi-PoC</div><div class="impact-lbl">Validated</div></div>
+      </div>
+      <button class="expand-btn">Show details <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M6 8L1 3h10L6 8z"/></svg></button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── EXPERIENCE TIMELINE ── -->
+<section id="experience">
+  <div class="section-label fade-in">Career Journey</div>
+  <div class="section-title fade-in">Professional Experience</div>
+  <p class="section-desc fade-in">12+ years of progressive growth across service providers and enterprise networks in Latin America.</p>
+
+  <div class="timeline">
+
+    <div class="tl-item fade-in">
+      <div class="tl-content">
+        <div class="tl-company">Cisco Systems</div>
+        <div class="tl-role">Solutions Architect</div>
+        <div class="tl-period">September 2024 – Present &nbsp;·&nbsp; Mexico</div>
+        <ul class="tl-highlights">
+          <li>Pre-sales engineering: 50+ RFI/RFPs, 100+ LoE assessments</li>
+          <li>Led 5 PoCs with 80% conversion to closed sales</li>
+          <li>Supervised technical lifecycle of 20+ large-scale projects</li>
+          <li>Built AI-augmented pre-sales workflow (Claude-based agents)</li>
+          <li>Grafana observability platform for major carrier network monitoring</li>
+        </ul>
+      </div>
+      <div class="tl-dot"></div>
+    </div>
+
+    <div class="tl-item fade-in">
+      <div class="tl-content">
+        <div class="tl-company">Cisco Systems</div>
+        <div class="tl-role">Technical Leader, Optimization Engineer</div>
+        <div class="tl-period">May 2020 – September 2024 &nbsp;·&nbsp; Mexico &nbsp;|&nbsp; Tier-1 Mobile Carrier</div>
+        <ul class="tl-highlights">
+          <li>Sustained a major carrier's IOS-XR fleet (NCS5500, ASR9K, IOS XRv)</li>
+          <li>Designed Backup vRR eliminating SPOF in national BGP architecture</li>
+          <li>Resolved routing table saturation affecting 2,000+ access devices</li>
+          <li>Prepared core network for Tier-1 carrier's 5G metropolitan launch</li>
+          <li>Quarterly SW Vulnerability &amp; Field Notice analysis and remediation</li>
+        </ul>
+        <span class="tl-badge">★ Top 10 Cisco Latin America</span>
+      </div>
+      <div class="tl-dot"></div>
+    </div>
+
+    <div class="tl-item fade-in">
+      <div class="tl-content">
+        <div class="tl-company">Cisco Systems</div>
+        <div class="tl-role">Network Consultant Engineer</div>
+        <div class="tl-period">December 2018 – May 2020 &nbsp;·&nbsp; Honduras</div>
+        <ul class="tl-highlights">
+          <li>IPRAN projects across two Central American markets (ASR920 deployments)</li>
+          <li>Integrated 8× Firepower 2110 NGFWs across 4 sites</li>
+          <li>Network configurations, migrations, and upgrades for mobile operators</li>
+        </ul>
+      </div>
+      <div class="tl-dot"></div>
+    </div>
+
+    <div class="tl-item fade-in">
+      <div class="tl-content">
+        <div class="tl-company">Cisco Systems</div>
+        <div class="tl-role">Customer Support Network Engineer</div>
+        <div class="tl-period">July – November 2018 &nbsp;·&nbsp; Puerto Rico &nbsp;|&nbsp; Major Caribbean Telco</div>
+        <ul class="tl-highlights">
+          <li>MPLS L2/L3 solutions for IPRAN B2B deployments</li>
+          <li>Deployed 200+ 3G/LTE nodes across the island</li>
+          <li>Enabled internet connectivity for 30+ schools in remote locations</li>
+        </ul>
+      </div>
+      <div class="tl-dot"></div>
+    </div>
+
+    <div class="tl-item fade-in">
+      <div class="tl-content">
+        <div class="tl-company">Huawei Technologies</div>
+        <div class="tl-role">Team Leader, Datacom Department</div>
+        <div class="tl-period">January 2015 – July 2018 &nbsp;·&nbsp; Honduras / Central America</div>
+        <ul class="tl-highlights">
+          <li>Led 2G → IP/MPLS migration for regional mobile operators</li>
+          <li>Delivered PWE3, MPLS-TE, VPLS, and Core router modernization</li>
+          <li>Project manager &amp; lead engineer for full Datacom team</li>
+        </ul>
+        <span class="tl-badge">★ Top 3 Huawei Central America</span>
+      </div>
+      <div class="tl-dot"></div>
+    </div>
+
+    <div class="tl-item fade-in">
+      <div class="tl-content">
+        <div class="tl-company">GEORED</div>
+        <div class="tl-role">Project Coordinator</div>
+        <div class="tl-period">June 2013 – January 2015 &nbsp;·&nbsp; Honduras</div>
+        <ul class="tl-highlights">
+          <li>Planned and implemented IP projects for diverse customer portfolio</li>
+          <li>On-site network equipment installation and commissioning</li>
+          <li>Direct client communication and project progress reporting</li>
+        </ul>
+      </div>
+      <div class="tl-dot"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills">
+  <div class="section-label fade-in">Technical Expertise</div>
+  <div class="section-title fade-in">Core Skills &amp; Technologies</div>
+  <p class="section-desc fade-in">Spanning network architecture, cloud, automation, observability, and AI engineering.</p>
+
+  <div class="skills-grid">
+
+    <div class="skill-category fade-in">
+      <div class="skill-cat-header">
+        <div class="skill-cat-icon" style="background:var(--teal-bg);border:1px solid var(--teal-border);">🌐</div>
+        <div class="skill-cat-title">Network Architecture</div>
+      </div>
+      <span class="skill-tag" style="background:var(--teal-bg);border-color:var(--teal-border);color:var(--teal);">IP/MPLS</span>
+      <span class="skill-tag" style="background:var(--teal-bg);border-color:var(--teal-border);color:var(--teal);">Segment Routing</span>
+      <span class="skill-tag" style="background:var(--teal-bg);border-color:var(--teal-border);color:var(--teal);">EVPN</span>
+      <span class="skill-tag" style="background:var(--teal-bg);border-color:var(--teal-border);color:var(--teal);">MP-BGP</span>
+      <span class="skill-tag" style="background:var(--teal-bg);border-color:var(--teal-border);color:var(--teal);">OSPF / IS-IS</span>
+      <span class="skill-tag" style="background:var(--teal-bg);border-color:var(--teal-border);color:var(--teal);">L2/L3 VPNs</span>
+      <span class="skill-tag" style="background:var(--teal-bg);border-color:var(--teal-border);color:var(--teal);">MPLS-TE</span>
+      <span class="skill-tag" style="background:var(--teal-bg);border-color:var(--teal-border);color:var(--teal);">QoS</span>
+      <span class="skill-tag" style="background:var(--teal-bg);border-color:var(--teal-border);color:var(--teal);">IPv6</span>
+      <span class="skill-tag" style="background:var(--teal-bg);border-color:var(--teal-border);color:var(--teal);">Multicast</span>
+    </div>
+
+    <div class="skill-category fade-in">
+      <div class="skill-cat-header">
+        <div class="skill-cat-icon" style="background:var(--mustard-bg);border:1px solid var(--mustard-border);">☁️</div>
+        <div class="skill-cat-title">SD-WAN &amp; Cloud</div>
+      </div>
+      <span class="skill-tag" style="background:var(--mustard-bg);border-color:var(--mustard-border);color:var(--mustard);">Cisco Catalyst SD-WAN</span>
+      <span class="skill-tag" style="background:var(--mustard-bg);border-color:var(--mustard-border);color:var(--mustard);">vManage / vEdge</span>
+      <span class="skill-tag" style="background:var(--mustard-bg);border-color:var(--mustard-border);color:var(--mustard);">AWS Direct Connect</span>
+      <span class="skill-tag" style="background:var(--mustard-bg);border-color:var(--mustard-border);color:var(--mustard);">AWS VPC</span>
+      <span class="skill-tag" style="background:var(--mustard-bg);border-color:var(--mustard-border);color:var(--mustard);">Hybrid DC → Cloud</span>
+      <span class="skill-tag" style="background:var(--mustard-bg);border-color:var(--mustard-border);color:var(--mustard);">NFV / SDN</span>
+    </div>
+
+    <div class="skill-category fade-in">
+      <div class="skill-cat-header">
+        <div class="skill-cat-icon" style="background:var(--olive-bg);border:1px solid var(--olive-border);">🤖</div>
+        <div class="skill-cat-title">AI &amp; LLM Engineering</div>
+      </div>
+      <span class="skill-tag" style="background:var(--olive-bg);border-color:var(--olive-border);color:var(--olive);">Anthropic Claude</span>
+      <span class="skill-tag" style="background:var(--olive-bg);border-color:var(--olive-border);color:var(--olive);">Claude Code / Cowork</span>
+      <span class="skill-tag" style="background:var(--olive-bg);border-color:var(--olive-border);color:var(--olive);">Advanced Prompt Engineering</span>
+      <span class="skill-tag" style="background:var(--olive-bg);border-color:var(--olive-border);color:var(--olive);">Multi-Model Integration</span>
+      <span class="skill-tag" style="background:var(--olive-bg);border-color:var(--olive-border);color:var(--olive);">n8n Workflow Orchestration</span>
+      <span class="skill-tag" style="background:var(--olive-bg);border-color:var(--olive-border);color:var(--olive);">LM Studio</span>
+      <span class="skill-tag" style="background:var(--olive-bg);border-color:var(--olive-border);color:var(--olive);">Self-Hosted AI Agents</span>
+      <span class="skill-tag" style="background:var(--olive-bg);border-color:var(--olive-border);color:var(--olive);">AI-Augmented Workflows</span>
+    </div>
+
+    <div class="skill-category fade-in">
+      <div class="skill-cat-header">
+        <div class="skill-cat-icon" style="background:var(--teal-bg);border:1px solid var(--teal-border);">&lt;/&gt;</div>
+        <div class="skill-cat-title">Automation &amp; DevOps</div>
+      </div>
+      <span class="skill-tag" style="background:var(--teal-bg);border-color:var(--teal-border);color:var(--teal);">Python</span>
+      <span class="skill-tag" style="background:var(--teal-bg);border-color:var(--teal-border);color:var(--teal);">Cisco NSO</span>
+      <span class="skill-tag" style="background:var(--teal-bg);border-color:var(--teal-border);color:var(--teal);">Ansible</span>
+      <span class="skill-tag" style="background:var(--teal-bg);border-color:var(--teal-border);color:var(--teal);">REST APIs</span>
+      <span class="skill-tag" style="background:var(--teal-bg);border-color:var(--teal-border);color:var(--teal);">Docker</span>
+      <span class="skill-tag" style="background:var(--teal-bg);border-color:var(--teal-border);color:var(--teal);">Git / GitHub</span>
+      <span class="skill-tag" style="background:var(--teal-bg);border-color:var(--teal-border);color:var(--teal);">JSON / YAML / XML</span>
+      <span class="skill-tag" style="background:var(--teal-bg);border-color:var(--teal-border);color:var(--teal);">Linux</span>
+      <span class="skill-tag" style="background:var(--teal-bg);border-color:var(--teal-border);color:var(--teal);">Postman</span>
+    </div>
+
+    <div class="skill-category fade-in">
+      <div class="skill-cat-header">
+        <div class="skill-cat-icon" style="background:var(--olive-bg);border:1px solid var(--olive-border);">📊</div>
+        <div class="skill-cat-title">Observability &amp; Monitoring</div>
+      </div>
+      <span class="skill-tag" style="background:var(--olive-bg);border-color:var(--olive-border);color:var(--olive);">Grafana</span>
+      <span class="skill-tag" style="background:var(--olive-bg);border-color:var(--olive-border);color:var(--olive);">Cisco ThousandEyes</span>
+      <span class="skill-tag" style="background:var(--olive-bg);border-color:var(--olive-border);color:var(--olive);">IOS-XR Telemetry</span>
+      <span class="skill-tag" style="background:var(--olive-bg);border-color:var(--olive-border);color:var(--olive);">ISP Network Monitoring</span>
+      <span class="skill-tag" style="background:var(--olive-bg);border-color:var(--olive-border);color:var(--olive);">Performance Analytics</span>
+    </div>
+
+    <div class="skill-category fade-in">
+      <div class="skill-cat-header">
+        <div class="skill-cat-icon" style="background:var(--mustard-bg);border:1px solid var(--mustard-border);">🎯</div>
+        <div class="skill-cat-title">Pre-Sales &amp; Architecture</div>
+      </div>
+      <span class="skill-tag" style="background:var(--mustard-bg);border-color:var(--mustard-border);color:var(--mustard);">HLD / LLD Design</span>
+      <span class="skill-tag" style="background:var(--mustard-bg);border-color:var(--mustard-border);color:var(--mustard);">RFI / RFP Response</span>
+      <span class="skill-tag" style="background:var(--mustard-bg);border-color:var(--mustard-border);color:var(--mustard);">PoC Validation</span>
+      <span class="skill-tag" style="background:var(--mustard-bg);border-color:var(--mustard-border);color:var(--mustard);">LoE Assessment</span>
+      <span class="skill-tag" style="background:var(--mustard-bg);border-color:var(--mustard-border);color:var(--mustard);">Stakeholder Management</span>
+      <span class="skill-tag" style="background:var(--mustard-bg);border-color:var(--mustard-border);color:var(--mustard);">Technical Leadership</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── CERTIFICATIONS ── -->
+<section id="certs">
+  <div class="section-label fade-in">Credentials</div>
+  <div class="section-title fade-in">Certifications &amp; Education</div>
+
+  <div class="certs-grid">
+
+    <div class="cert-card featured fade-in" style="grid-column: span 2;">
+      <div class="cert-card-icon" style="background:var(--mustard-bg);color:var(--mustard);font-size:1.6rem;border:1px solid var(--mustard-border);">★★</div>
+      <div>
+        <div class="cert-card-title" style="font-size:1rem;">Dual CCIE #64598 — Service Provider &amp; Enterprise Infrastructure</div>
+        <div class="cert-card-year">Cisco Certified Internetwork Expert &nbsp;·&nbsp; SP: May 2022 &nbsp;|&nbsp; EI: January 2020</div>
+      </div>
+    </div>
+
+    <div class="cert-card fade-in">
+      <div class="cert-card-icon" style="background:rgba(245,158,11,0.1);color:#b45309;border:1px solid rgba(245,158,11,0.3);">☁</div>
+      <div>
+        <div class="cert-card-title">AWS Cloud Practitioner</div>
+        <div class="cert-card-year">Amazon Web Services &nbsp;·&nbsp; September 2023</div>
+      </div>
+    </div>
+
+    <div class="cert-card fade-in">
+      <div class="cert-card-icon" style="background:var(--teal-bg);color:var(--teal);border:1px solid var(--teal-border);">&lt;/&gt;</div>
+      <div>
+        <div class="cert-card-title">Cisco DevNet Associate</div>
+        <div class="cert-card-year">Network Programmability &amp; Automation &nbsp;·&nbsp; August 2021</div>
+      </div>
+    </div>
+
+    <div class="cert-card fade-in">
+      <div class="cert-card-icon" style="background:var(--teal-bg);color:var(--teal);border:1px solid var(--teal-border);">◉</div>
+      <div>
+        <div class="cert-card-title">Cisco Specialist — SP Core</div>
+        <div class="cert-card-year">Service Provider Core &nbsp;·&nbsp; October 2020</div>
+      </div>
+    </div>
+
+    <div class="cert-card fade-in">
+      <div class="cert-card-icon" style="background:var(--olive-bg);color:var(--olive);border:1px solid var(--olive-border);">🐍</div>
+      <div>
+        <div class="cert-card-title">PCEP — Python Programmer</div>
+        <div class="cert-card-year">Python Institute &nbsp;·&nbsp; April 2020</div>
+      </div>
+    </div>
+
+    <div class="cert-card fade-in">
+      <div class="cert-card-icon" style="background:var(--olive-bg);color:var(--olive);border:1px solid var(--olive-border);">🐧</div>
+      <div>
+        <div class="cert-card-title">LPI Linux Essentials</div>
+        <div class="cert-card-year">Linux Professional Institute &nbsp;·&nbsp; February 2020</div>
+      </div>
+    </div>
+
+    <div class="cert-card fade-in">
+      <div class="cert-card-icon" style="background:var(--olive-bg);color:var(--olive);border:1px solid var(--olive-border);">🎓</div>
+      <div>
+        <div class="cert-card-title">Master in Cybersecurity</div>
+        <div class="cert-card-year">OBS Business School, Barcelona, Spain</div>
+        <div class="cert-card-year" style="margin-top:4px;color:var(--text-secondary);font-size:0.72rem;line-height:1.4;">Information Security Management Systems (ISMS) · Security Governance, Risk &amp; Compliance · ISO 27001 Framework</div>
+      </div>
+    </div>
+
+    <div class="cert-card fade-in">
+      <div class="cert-card-icon" style="background:var(--mustard-bg);color:var(--mustard);border:1px solid var(--mustard-border);">📋</div>
+      <div>
+        <div class="cert-card-title">Cisco DC Professional</div>
+        <div class="cert-card-year">In Progress &nbsp;·&nbsp; Target June 2026</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="section-label fade-in">Get In Touch</div>
+  <div class="section-title fade-in">Let's Connect</div>
+  <p class="section-desc fade-in">
+    Open to remote opportunities in network architecture, pre-sales engineering, and solutions architecture roles globally.
+  </p>
+
+  <div class="contact-grid fade-in">
+    <a href="mailto:henrymina27@gmail.com" class="contact-card">
+      <div class="contact-icon">✉️</div>
+      <div>
+        <div class="contact-label">Email</div>
+        <div class="contact-value">henrymina27@gmail.com</div>
+      </div>
+    </a>
+    <a href="https://www.linkedin.com/in/henry-manuel-mina-montes-112ab986" target="_blank" class="contact-card">
+      <div class="contact-icon">💼</div>
+      <div>
+        <div class="contact-label">LinkedIn</div>
+        <div class="contact-value">henry-manuel-mina-montes</div>
+      </div>
+    </a>
+    <a href="tel:+50431873735" class="contact-card">
+      <div class="contact-icon">📞</div>
+      <div>
+        <div class="contact-label">Phone</div>
+        <div class="contact-value">+504 3187 3735</div>
+      </div>
+    </a>
+    <div class="contact-card" style="cursor:default;">
+      <div class="contact-icon">📍</div>
+      <div>
+        <div class="contact-label">Location</div>
+        <div class="contact-value">Tegucigalpa, Honduras<br>
+          <span style="font-size:0.75rem;color:var(--text-muted);font-weight:400;">Open to remote worldwide</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>Henry Manuel Mina Montes &nbsp;·&nbsp; Dual-CCIE #64598 &nbsp;·&nbsp; Network Solutions Architect</p>
+  <p style="margin-top:8px;">
+    <a href="mailto:henrymina27@gmail.com">henrymina27@gmail.com</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.linkedin.com/in/henry-manuel-mina-montes-112ab986" target="_blank">LinkedIn</a>
+  </p>
+</footer>
+
+<script>
+  // ── Smooth scroll for ALL internal anchor links (nav + CTA buttons) ──
+  document.addEventListener('click', function(e) {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    const target = document.querySelector(link.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    const navHeight = document.querySelector('nav').offsetHeight;
+    const top = target.getBoundingClientRect().top + window.scrollY - navHeight;
+    window.scrollTo({ top, behavior: 'smooth' });
+  });
+
+  // ── Expand / collapse project cards ──
+  function toggleProject(card) {
+    card.classList.toggle('expanded');
+    const btn = card.querySelector('.expand-btn');
+    btn.childNodes[0].textContent = card.classList.contains('expanded')
+      ? 'Hide details ' : 'Show details ';
+  }
+
+  // ── Scroll-triggered fade-in ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ── Staggered animation for grid items ──
+  document.querySelectorAll(
+    '.projects-grid .project-card, .skills-grid .skill-category, .certs-grid .cert-card'
+  ).forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 4) * 75}ms`;
+  });
+
+  // ── Active nav highlight on scroll ──
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}`
+        ? 'var(--teal)' : '';
+    });
+  });
+</script>
+
+</body>
+</html>
